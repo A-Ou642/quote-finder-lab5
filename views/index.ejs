@@ -1,0 +1,151 @@
+<%- include('partials/header.ejs') %>
+
+    <body class="bg-light">
+
+        <!-- Header -->
+        <header class="bg-dark text-white text-center py-5">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Quote Finder</h1>
+                <p class="lead">
+                    Get Inspirational Quotes
+                </p>
+                <p class="text-white-50">
+                    Search for famouse quotes by keyword, author, cetegory, or popularity.
+                </p>
+            </div>
+
+        </header>
+
+        <!-- Main Content -->
+        <main class="container my-5">
+
+            <div class="row g-4">
+
+                <!-- Search by Keyword -->
+                <div class="col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body p-4">
+
+                            <h3 class="card-title mb-3">Search by Keyword</h3>
+
+                            <form action="/searchByKeyword" method="GET">
+                                <label for="keyword" class="form-label">
+                                    Enter a keyword
+                                </label>
+
+                                <input type="text" id="keyword" name="keyword" class="form-control mb-3"
+                                    placeholder="Example: life" required>
+
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Search Quotes
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search by Author -->
+                <div class="col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body p-4">
+
+                            <h3 class="card-title mb-3">Search by Author</h3>
+
+                            <form action="/searchByAuthor" method="GET">
+                                <label for="authorId" class="form-label">
+                                    Select an author
+                                </label>
+
+                                <select name="authorId" id="authorId" class="form-select mb-3">
+
+                                    <% for (let author of authors) { %>
+                                        <option value="<%= author.authorId %>">
+                                            <%= author.firstName %>
+                                                <%= author.lastName %>
+                                        </option>
+                                        <% } %>
+
+                                </select>
+
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Search by Author
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search by Category -->
+                <div class="col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body p-4">
+
+                            <h3 class="card-title mb-3">Search by Category</h3>
+
+                            <form action="/searchByCategory" method="GET">
+                                <label for="category" class="form-label">
+                                    Select a category
+                                </label>
+
+                                <select name="category" id="category" class="form-select mb-3">
+
+                                    <% for (let category of categories) { %>
+                                        <option value="<%= category.category %>">
+                                            <%= category.category %>
+                                        </option>
+                                        <% } %>
+
+                                </select>
+
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Search by Category
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search by Likes -->
+                <div class="col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body p-4">
+
+                            <h3 class="card-title mb-3">Search by Likes</h3>
+
+                            <form action="/searchByLikes" method="GET">
+                                <label class="form-label">
+                                    Enter a likes range
+                                </label>
+
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <input type="number" id="minLikes" name="minLikes" class="form-control"
+                                            placeholder="Minimum" aria-label="Minimum likes" min="0" required>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <input type="number" id="maxLikes" name="maxLikes" class="form-control"
+                                            placeholder="Maximum" aria-label="Maximum likes" min="0" required>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Search by Likes
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <%- include('partials/footer.ejs') %>
+    </body>
+
+    </html>

@@ -1,0 +1,108 @@
+
+<%- include('partials/header.ejs') %>
+
+<body class="bg-light">
+
+    <!-- Header -->
+    <header class="bg-dark text-white text-center py-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Quotes Found</h1>
+            <p class="lead">Discover Quotes That Inspires You</p>
+            <p class="text-white-50">
+                Explore famous quotes and learn more about the authors.
+            </p>
+        </div>
+    </header>
+
+    <!-- Search Results -->
+    <main class="container my-5">
+
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Search Results</h2>
+            <p class="text-muted">
+                <%= quotes.length %> quotes found
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <% for (let i of quotes) { %>
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body p-4">
+
+                            <p class="card-text fs-5">
+                                "<%= i.quote %>"
+                            </p>
+
+                            <p class="mb-0">
+                                —
+                                <a href="#"
+                                   id="<%= i.authorId %>"
+                                   class="text-primary text-decoration-none fw-semibold">
+                                    <%= i.firstName %> <%= i.lastName %>
+                                </a>
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+
+            <% } %>
+
+        </div>
+
+        <!-- Back Button -->
+        <div class="text-center mt-5">
+            <a href="/" class="btn btn-primary">
+                Back to Search
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Author Information Modal -->
+    <div class="modal fade" id="authorModal" tabindex="-1"
+         aria-labelledby="exampleModalLabel" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">
+                        Author Information
+                    </h1>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="authorInfo"></div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="container text-center pb-4">
+        <%- include('partials/footer.ejs') %>
+    </div>
+
+    <script src="/js/scripts.js"></script>
+
+</body>
+</html>
